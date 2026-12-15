@@ -1,0 +1,11 @@
+# Extends the default rules. Exa API keys are plain UUIDs, which the
+# defaults do not flag.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "uuid-api-key"
+description = "UUID-shaped API key (Exa keys use this format)"
+regex = '''[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}'''
+entropy = 3
+keywords = ["key", "token", "secret", "credential"]
