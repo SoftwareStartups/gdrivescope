@@ -115,3 +115,8 @@ Unit tests live inline in `#[cfg(test)] mod tests { ... }` blocks per module. HT
 ## See also
 
 - `.github/CLAUDE.md` — CI workflow, release workflow, SHA pinning
+
+## Secrets
+
+- Never put a real credential in code, tests, fixtures or docs. Use an obvious dummy such as `00000000-0000-4000-8000-000000000000` or `test-api-key`.
+- Pre-commit runs gitleaks and `scripts/check-env-secrets.sh`, which blocks any value from the local `.env`. CI runs gitleaks over the full history. Do not bypass with `--no-verify`.

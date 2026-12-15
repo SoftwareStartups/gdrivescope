@@ -6,3 +6,5 @@ pre-commit:
       run: cargo fmt --check
     gitleaks:
       run: gitleaks git --staged --redact --no-banner
+    env-secrets:
+      run: scripts/check-env-secrets.sh
